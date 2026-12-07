@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -6,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#172554">
 <title>بازی‌های تعاملی | لیلا دیزاین</title>
-<meta name="description" content="مجموعه بازی‌های آموزشی و تعاملی لیلا دیزاین؛ یادگیری با بازی برای کودکان و دانش‌آموزان">
+<meta name="description" content="مجموعه بازی‌های آموزشی و تعاملی لیلا دیزاین">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
@@ -15,11 +14,9 @@
   --navy:#172554;
   --blue:#3155a4;
   --purple:#7857bd;
-  --pink:#f5a6bd;
   --cream:#fffaf2;
   --text:#26324b;
   --muted:#78839a;
-  --white:#fff;
 }
 
 * { box-sizing:border-box; }
@@ -32,7 +29,6 @@ body {
 }
 
 button,input { font:inherit; }
-
 a { text-decoration:none; color:inherit; }
 
 header {
@@ -43,8 +39,6 @@ header {
   align-items:center;
   justify-content:space-between;
   gap:15px;
-  position:relative;
-  overflow:hidden;
 }
 
 .brand {
@@ -73,7 +67,6 @@ header {
   padding:9px 17px;
   border-radius:30px;
   font-size:13px;
-  transition:.2s;
 }
 
 .header-link:hover { background:white; color:var(--navy); }
@@ -505,19 +498,16 @@ footer p { color:#d0d9ef; font-size:12px; line-height:2; }
 </footer>
 
 <script>
-/*
-  برای اضافه کردن بازی جدید، یک مورد با همین ساختار
-  به فهرست زیر اضافه کن.
-
-  مسیر بازی نمونه:
-  games/fractions/index.html
-
-  مسیر تصویر نمونه:
-  images/fractions.jpg
-*/
-
 const games = [
-  // بازی‌های خودت را در این قسمت اضافه خواهیم کرد.
+  {
+    title: 'قلعه دانایی | ماجراجویی حروف و اعداد',
+    description: 'در پنج سرزمین جادویی، حروف را بشناس، کلمه بساز و با تمرین‌های شمارش و ریاضی ستاره جمع کن.',
+    grade: 'پیش‌دبستانی و اول',
+    subject: 'فارسی و ریاضی',
+    level: '۵ سرزمین · ۳ سطح دشواری',
+    emoji: '🏰',
+    url: 'games/ghale-danayi/index.html'
+  }
 ];
 
 const grid = document.getElementById('gamesGrid');
