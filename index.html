@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>بازی‌های تعاملی | لیلا دیزاین</title>
+<meta name="description" content="مجموعه بازی‌های آموزشی و تعاملی لیلا دیزاین؛ یادگیری با بازی برای کودکان و دانش‌آموزان">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --navy:#172554;
+  --blue:#3155a4;
+  --purple:#7857bd;
+  --pink:#f5a6bd;
+  --cream:#fffaf2;
+  --text:#26324b;
+  --muted:#78839a;
+  --white:#fff;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+}
+
+button,input { font:inherit; }
+
+a { text-decoration:none; color:inherit; }
+
+header {
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  position:relative;
+  overflow:hidden;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo {
+  width:47px;
+  height:47px;
+  background:#fff;
+  color:var(--navy);
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  font-weight:900;
+}
+
+.brand-name { font-size:20px; font-weight:900; }
+.brand-sub { font-size:11px; color:#d5ddf6; }
+
+.header-link {
+  border:1px solid #7182ae;
+  padding:9px 17px;
+  border-radius:30px;
+  font-size:13px;
+  transition:.2s;
+}
+
+.header-link:hover { background:white; color:var(--navy); }
+
+.hero {
+  background:linear-gradient(125deg,#172554,#294a8d 65%,#7656ae);
+  color:white;
+  padding:65px 7% 75px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:before,.hero:after {
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  background:#ffffff0d;
+}
+
+.hero:before { width:280px;height:280px;left:-75px;top:-110px; }
+.hero:after { width:170px;height:170px;right:35%;bottom:-110px; }
+
+.hero-content {
+  max-width:1100px;
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+
+.eyebrow {
+  display:inline-block;
+  background:#ffffff20;
+  border:1px solid #ffffff35;
+  padding:7px 15px;
+  border-radius:30px;
+  font-size:12px;
+}
+
+.hero h1 {
+  font-size:clamp(29px,5vw,49px);
+  line-height:1.6;
+  margin:18px 0 8px;
+  font-weight:900;
+}
+
+.hero h1 span { color:#ffd5a5; }
+
+.hero p {
+  color:#e0e7f7;
+  line-height:2.1;
+  max-width:580px;
+  font-size:15px;
+  margin:0;
+}
+
+.hero-bottom {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+.hero-btn {
+  display:inline-block;
+  background:white;
+  color:var(--navy);
+  padding:12px 23px;
+  border-radius:13px;
+  font-weight:800;
+  font-size:13px;
+}
+
+.hero-note {
+  padding:12px 15px;
+  border:1px solid #ffffff45;
+  border-radius:13px;
+  font-size:12px;
+  color:#e7eafa;
+}
+
+main {
+  max-width:1150px;
+  margin:auto;
+  padding:48px 6% 65px;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:23px;
+}
+
+.section-heading h2 {
+  margin:0;
+  color:var(--navy);
+  font-size:23px;
+  font-weight:900;
+}
+
+.section-heading p {
+  margin:7px 0 0;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.game-count {
+  background:#e9edfa;
+  color:var(--blue);
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.filters {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.search-box {
+  flex:1;
+  min-width:210px;
+  position:relative;
+}
+
+.search-box input {
+  width:100%;
+  border:1px solid #e3e5ec;
+  background:white;
+  padding:13px 43px 13px 14px;
+  border-radius:13px;
+  outline:none;
+  color:var(--text);
+  font-size:13px;
+}
+
+.search-box input:focus { border-color:var(--blue); }
+
+.search-icon {
+  position:absolute;
+  right:15px;
+  top:12px;
+  font-size:17px;
+}
+
+.filters select {
+  min-width:155px;
+  border:1px solid #e3e5ec;
+  background:white;
+  padding:12px;
+  border-radius:13px;
+  outline:none;
+  color:var(--text);
+  font-size:13px;
+}
+
+.games-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+}
+
+.game-card {
+  background:white;
+  border:1px solid #eeedf1;
+  border-radius:19px;
+  overflow:hidden;
+  transition:transform .25s,box-shadow .25s;
+}
+
+.game-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 13px 32px #1c315014;
+}
+
+.cover {
+  height:175px;
+  position:relative;
+  background:linear-gradient(135deg,#dce8ff,#f3e5ff);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+.cover img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.cover-emoji { font-size:65px; }
+
+.grade-tag {
+  position:absolute;
+  top:12px;
+  right:12px;
+  background:#ffffffed;
+  color:var(--navy);
+  padding:6px 11px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.card-content { padding:17px; }
+
+.card-content h3 {
+  margin:0 0 8px;
+  color:var(--navy);
+  font-size:17px;
+  font-weight:800;
+}
+
+.card-description {
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+  min-height:48px;
+}
+
+.card-meta {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin:13px 0;
+}
+
+.card-meta span {
+  background:#f2f4fa;
+  color:#53617c;
+  border-radius:7px;
+  padding:5px 9px;
+  font-size:10px;
+}
+
+.play-btn {
+  display:block;
+  text-align:center;
+  background:var(--navy);
+  color:white;
+  padding:11px;
+  border-radius:11px;
+  font-size:13px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.play-btn:hover { background:var(--purple); }
+
+.empty-state {
+  background:white;
+  border:1px dashed #cbd2e3;
+  border-radius:20px;
+  padding:48px 20px;
+  text-align:center;
+  grid-column:1/-1;
+}
+
+.empty-icon { font-size:54px; }
+.empty-state h3 { color:var(--navy); margin:13px 0 7px; }
+.empty-state p { color:var(--muted); font-size:13px; line-height:2; }
+
+.empty-state a {
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  border-radius:10px;
+  padding:10px 20px;
+  font-size:13px;
+  margin-top:10px;
+}
+
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:65px;
+}
+
+.feature {
+  background:#fff;
+  padding:22px 15px;
+  text-align:center;
+  border:1px solid #efedf0;
+  border-radius:16px;
+}
+
+.feature-icon { font-size:28px; }
+.feature h3 { color:var(--navy); font-size:14px; margin:9px 0 5px; }
+.feature p { font-size:11px; color:var(--muted); line-height:1.9; margin:0; }
+
+footer {
+  background:var(--navy);
+  color:white;
+  padding:35px 6%;
+  text-align:center;
+}
+
+footer h3 { margin:0 0 8px; font-size:19px; }
+footer p { color:#d0d9ef; font-size:12px; line-height:2; }
+
+.footer-link {
+  display:inline-block;
+  margin:8px 0;
+  background:#ffffff18;
+  border:1px solid #ffffff45;
+  padding:9px 19px;
+  border-radius:30px;
+  font-size:13px;
+}
+
+.copyright {
+  border-top:1px solid #ffffff20;
+  margin-top:25px;
+  padding-top:18px;
+  font-size:11px;
+  color:#aebbd8;
+}
+
+@media(max-width:850px) {
+  .games-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:560px) {
+  header { padding:13px 5%; }
+  .brand-name { font-size:17px; }
+  .header-link { font-size:11px; padding:8px 11px; }
+  .hero { padding:45px 6% 55px; }
+  main { padding:35px 5% 45px; }
+  .games-grid { grid-template-columns:1fr; }
+  .cover { height:195px; }
+  .features { grid-template-columns:1fr; margin-top:45px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">ل</div>
+    <div>
+      <div class="brand-name">لیلا دیزاین</div>
+      <div class="brand-sub">دنیایی از بازی و خلاقیت</div>
+    </div>
+  </div>
+  <a class="header-link" href="https://eitaa.com/layeladesign" target="_blank">
+    ارتباط با ما ↗
+  </a>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">✨ دنیای یادگیری و سرگرمی</span>
+    <h1>یادگیری با بازی،<br><span>شیرین‌تر از همیشه!</span></h1>
+    <p>
+      به دنیای بازی‌های تعاملی لیلا دیزاین خوش آمدید.
+      اینجا کودکان و دانش‌آموزان با بازی، کشف می‌کنند،
+      یاد می‌گیرند و مهارت‌های تازه به دست می‌آورند.
+    </p>
+    <div class="hero-bottom">
+      <a class="hero-btn" href="#games">مشاهده بازی‌ها ↓</a>
+      <span class="hero-note">🎮 مناسب یادگیری در خانه و مدرسه</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section id="games">
+    <div class="section-heading">
+      <div>
+        <h2>🎯 بازی‌های تعاملی من</h2>
+        <p>بازی مورد علاقه‌ات را پیدا کن و ماجراجویی را شروع کن!</p>
+      </div>
+      <span class="game-count" id="gameCount">۰ بازی</span>
+    </div>
+
+    <div class="filters">
+      <div class="search-box">
+        <span class="search-icon">🔎</span>
+        <input id="searchInput" type="search" placeholder="نام بازی یا موضوع را جست‌وجو کن...">
+      </div>
+      <select id="gradeFilter">
+        <option value="">همه پایه‌ها</option>
+      </select>
+      <select id="subjectFilter">
+        <option value="">همه موضوعات</option>
+      </select>
+    </div>
+
+    <div class="games-grid" id="gamesGrid"></div>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <div class="feature-icon">📱</div>
+      <h3>مناسب موبایل و کامپیوتر</h3>
+      <p>بازی‌ها در دستگاه‌های مختلف قابل اجرا هستند.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🧩</div>
+      <h3>یادگیری تعاملی</h3>
+      <p>یادگیری همراه با تجربه، تمرین و سرگرمی.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🚀</div>
+      <h3>اجرای آسان</h3>
+      <p>بدون نیاز به نصب برنامه، بازی را در مرورگر اجرا کن.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <h3>لیلا دیزاین | خلاقیت در دنیای آموزش</h3>
+  <p>ساخت بازی‌های آموزشی، محتوای تعاملی و تجربه‌های جذاب یادگیری</p>
+  <a class="footer-link" href="https://eitaa.com/layeladesign" target="_blank">
+    ارتباط و سفارش از طریق ایتا
+  </a>
+  <div class="copyright">
+    سازنده: ندا محمدی مقدم
+    <br>
+    © تمامی حقوق این مجموعه محفوظ است.
+  </div>
+</footer>
+
+<script>
+/*
+  برای اضافه کردن بازی جدید، یک مورد با همین ساختار
+  به فهرست زیر اضافه کن.
+
+  مسیر بازی نمونه:
+  games/fractions/index.html
+
+  مسیر تصویر نمونه:
+  images/fractions.jpg
+*/
+
+const games = [
+  // بازی‌های خودت را در این قسمت اضافه خواهیم کرد.
+];
+
+const grid = document.getElementById('gamesGrid');
+const searchInput = document.getElementById('searchInput');
+const gradeFilter = document.getElementById('gradeFilter');
+const subjectFilter = document.getElementById('subjectFilter');
+const gameCount = document.getElementById('gameCount');
+
+function toPersianNumber(number) {
+  return number.toLocaleString('fa-IR');
+}
+
+function setupFilters() {
+  const grades = [...new Set(games.map(g => g.grade).filter(Boolean))];
+  const subjects = [...new Set(games.map(g => g.subject).filter(Boolean))];
+
+  grades.forEach(grade => {
+    gradeFilter.add(new Option(grade, grade));
+  });
+
+  subjects.forEach(subject => {
+    subjectFilter.add(new Option(subject, subject));
+  });
+}
+
+function renderGames() {
+  const search = searchInput.value.trim().toLowerCase();
+  const grade = gradeFilter.value;
+  const subject = subjectFilter.value;
+
+  const filtered = games.filter(game => {
+    const text = `${game.title} ${game.description} ${game.subject} ${game.grade}`.toLowerCase();
+
+    return text.includes(search) &&
+      (!grade || game.grade === grade) &&
+      (!subject || game.subject === subject);
+  });
+
+  gameCount.textContent = `${toPersianNumber(filtered.length)} بازی`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🎮</div>
+        <h3>${games.length === 0 ? 'به‌زودی بازی‌ها اینجا هستند!' : 'بازی موردنظر پیدا نشد'}</h3>
+        <p>${games.length === 0
+          ? 'در حال آماده‌سازی مجموعه بازی‌های آموزشی لیلا دیزاین هستیم. به‌زودی اینجا پر از بازی‌های جذاب می‌شود!'
+          : 'عبارت جست‌وجو یا فیلترها را تغییر بده.'}</p>
+        ${games.length === 0
+          ? '<a href="https://eitaa.com/layeladesign" target="_blank">ارتباط با لیلا دیزاین</a>'
+          : ''}
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(game => `
+    <article class="game-card">
+      <div class="cover">
+        ${game.image
+          ? `<img src="${game.image}" alt="${game.title}" loading="lazy">`
+          : `<span class="cover-emoji">${game.emoji || '🎮'}</span>`}
+        <span class="grade-tag">${game.grade || 'عمومی'}</span>
+      </div>
+      <div class="card-content">
+        <h3>${game.title}</h3>
+        <div class="card-description">${game.description || ''}</div>
+        <div class="card-meta">
+          <span>📚 ${game.subject || 'آموزشی'}</span>
+          <span>🎯 ${game.level || 'همه سطوح'}</span>
+        </div>
+        <a class="play-btn" href="${game.url}">شروع بازی ▶</a>
+      </div>
+    </article>
+  `).join('');
+}
+
+setupFilters();
+renderGames();
+
+searchInput.addEventListener('input', renderGames);
+gradeFilter.addEventListener('change', renderGames);
+subjectFilter.addEventListener('change', renderGames);
+</script>
+
+</body>
+</html>
