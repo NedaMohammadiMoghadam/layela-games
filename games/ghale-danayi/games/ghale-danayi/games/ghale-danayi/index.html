@@ -1,1 +1,183 @@
-
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#24175d">
+<title>قلعه دانایی | ماجراجویی حروف و اعداد</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#25204d;--purple:#6b4ce6;--pink:#ff719d;--gold:#ffd66b;--mint:#65d9bd;--sky:#76c9ff;--cream:#fff9e9}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--ink)}
+body{background:radial-gradient(circle at 15% 5%,#6e5bdc 0,transparent 28%),radial-gradient(circle at 90% 20%,#ed8eb2 0,transparent 25%),linear-gradient(145deg,#20194f,#453a94 55%,#6e58b8);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer;border:0}
+#app{max-width:1180px;margin:auto;padding:18px}
+.topbar{display:flex;align-items:center;justify-content:space-between;color:white;gap:12px;margin-bottom:15px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(18px,3vw,27px);text-shadow:0 3px 0 #30236d}
+.brand-mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#ffe58d,#ffad54);display:grid;place-items:center;font-size:27px;box-shadow:0 5px 0 #a75c5c,0 10px 22px #17103e66}
+.top-actions{display:flex;gap:8px}.mini-btn{background:#ffffff20;color:white;border:1px solid #ffffff40;border-radius:14px;padding:9px 13px;font-weight:800}
+.panel{background:#fffaf0;border:4px solid #fff;border-radius:28px;box-shadow:0 14px 0 #21164c66,0 25px 55px #100b3538;overflow:hidden}
+.hero{position:relative;padding:clamp(20px,4vw,42px);background:linear-gradient(115deg,#fff8df,#fff 55%,#ffe8ef);min-height:230px}
+.hero:after{content:"";position:absolute;inset:auto -3% -55px -3%;height:100px;background:radial-gradient(ellipse,#f5d99a 0 55%,transparent 57%);opacity:.65}
+.hero-content{position:relative;z-index:1;max-width:650px}
+.eyebrow{display:inline-flex;gap:7px;align-items:center;background:#eee8ff;color:#6243ca;border-radius:99px;padding:7px 13px;font-size:13px;font-weight:900}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.35;margin:13px 0 8px;color:#30245f;font-weight:900}
+.hero p{font-size:clamp(14px,2vw,18px);line-height:2;color:#655e83;margin:0;max-width:580px}
+.castle-art{position:absolute;left:5%;bottom:8px;width:min(34%,330px);height:190px;display:flex;align-items:end;justify-content:center;filter:drop-shadow(0 12px 7px #55418a35)}
+.castle{position:relative;width:220px;height:130px;background:linear-gradient(90deg,#b8a6ff,#e6dfff 50%,#a997f5);border:5px solid #7660c9;border-bottom:0;border-radius:13px 13px 0 0}
+.castle:before{content:"";position:absolute;left:75px;top:-64px;width:65px;height:70px;background:linear-gradient(90deg,#9a83ec,#d4caff);border:5px solid #7660c9;border-bottom:0;border-radius:13px 13px 0 0}
+.tower{position:absolute;bottom:0;width:55px;height:105px;background:linear-gradient(90deg,#9278e5,#c8baff);border:5px solid #7660c9;border-bottom:0;border-radius:12px 12px 0 0}
+.tower.l{left:-37px}.tower.r{right:-37px}
+.tower:before{content:"";position:absolute;top:-32px;left:-5px;border-left:27px solid transparent;border-right:27px solid transparent;border-bottom:32px solid #ffb96c}
+.flag{position:absolute;top:-58px;left:50%;width:4px;height:55px;background:#7659b9}.flag:after{content:"";position:absolute;top:2px;left:3px;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:28px solid #ff719d}
+.door{position:absolute;bottom:0;left:82px;width:52px;height:76px;background:#7450ae;border:5px solid #fff0bf;border-radius:30px 30px 0 0}
+.window{position:absolute;top:35px;left:28px;width:24px;height:30px;background:#9de9ef;border:4px solid #fff;border-radius:14px 14px 5px 5px}
+.window.w2{left:auto;right:28px}
+.spark{position:absolute;font-size:24px;animation:float 3s ease-in-out infinite}.s1{left:5%;top:8%}.s2{left:43%;top:8%;animation-delay:1s}.s3{right:5%;top:35%;animation-delay:1.5s}
+@keyframes float{50%{transform:translateY(-10px) rotate(8deg)}}
+.content{padding:clamp(16px,3vw,30px)}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px}
+.section-title h2{font-size:clamp(19px,3vw,25px);margin:0;font-weight:900;color:#342762}
+.muted{color:#81799d;font-size:13px;font-weight:600}
+.field{display:grid;gap:7px;margin:12px 0}.field label{font-weight:900;color:#49416e}
+.field input{width:100%;border:2px solid #e5def7;border-radius:15px;padding:13px 15px;background:white;outline:none}
+.field input:focus{border-color:#8a70ed;box-shadow:0 0 0 4px #8a70ed20}
+.avatar-grid,.difficulty-grid,.world-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.avatar{border:3px solid #e7e0f6;border-radius:20px;background:white;padding:14px;text-align:center;transition:.2s}
+.avatar .face{font-size:56px;display:block;filter:drop-shadow(0 4px 0 #ddd)}.avatar strong{display:block;margin-top:5px}
+.avatar.selected{border-color:#785be8;background:#f1edff;box-shadow:0 0 0 4px #785be822}
+.primary{background:linear-gradient(135deg,#7759ec,#5336c8);color:white;border-radius:16px;padding:14px 23px;font-weight:900;box-shadow:0 5px 0 #39228f;transition:.15s}
+.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #39228f}
+.secondary{background:#eee9ff;color:#5c45b3;border-radius:14px;padding:11px 16px;font-weight:900}
+.start-row{display:flex;justify-content:flex-start;margin-top:17px}
+.world-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.world{position:relative;text-align:right;border-radius:22px;padding:17px 15px 15px;min-height:170px;overflow:hidden;border:3px solid #fff;box-shadow:0 6px 0 #ded5f2;transition:.2s}
+.world:hover{transform:translateY(-4px)}.world .emoji{font-size:43px;display:block;margin-bottom:7px}.world strong{font-size:17px;display:block}.world small{display:block;color:#615b79;margin-top:5px;line-height:1.7}.world .lock{position:absolute;left:13px;top:12px;font-size:18px}
+.w1{background:linear-gradient(145deg,#d9fff0,#a9e8d7)}.w2{background:linear-gradient(145deg,#fff1cb,#ffd98a)}.w3{background:linear-gradient(145deg,#e7e0ff,#c9baff)}.w4{background:linear-gradient(145deg,#d9f2ff,#a6dcff)}.w5{background:linear-gradient(145deg,#ffe1eb,#ffb9ce)}
+.difficulty-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.level{border:3px solid white;border-radius:20px;padding:18px 10px;text-align:center;box-shadow:0 5px 0 #ded7ec}
+.level .emoji{font-size:34px}.level strong{display:block;font-size:18px}.level small{display:block;margin-top:5px;color:#6c6682;font-size:12px}
+.easy{background:#e1f8e9}.medium{background:#fff0d1}.hard{background:#ffe2e5}
+.game-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.stat{background:#f0ebff;border-radius:14px;padding:9px 13px;font-weight:900;color:#5941b0}
+.progress{height:12px;background:#e9e3f5;border-radius:99px;overflow:hidden;margin:12px 0 18px}.progress>div{height:100%;background:linear-gradient(90deg,#6bdcb9,#7b61e9);width:0;transition:.3s}
+.question-card{background:linear-gradient(145deg,#fff,#fff7e7);border:2px solid #eee4ff;border-radius:23px;padding:clamp(18px,4vw,30px);text-align:center}
+.q-icon{font-size:46px}.q-title{font-size:clamp(21px,3.6vw,30px);font-weight:900;margin:8px 0 18px;color:#342762;line-height:1.6}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.answer{min-height:72px;border:3px solid #e7e0f6;border-radius:18px;background:white;font-size:clamp(19px,3vw,27px);font-weight:900;color:#4c3d82;padding:12px;transition:.15s}
+.answer:hover{border-color:#8a70ed;background:#f5f1ff}.answer.correct{background:#ddf8e8;border-color:#51c58a;color:#17683e}.answer.wrong{background:#ffe4e7;border-color:#f18a9a;color:#a53b4c}
+.feedback{min-height:38px;margin-top:14px;font-weight:900;font-size:17px}.feedback.good{color:#1c9b62}.feedback.bad{color:#c05b69}
+.footer{text-align:center;color:#fff;margin:16px 0 5px;font-size:12px;line-height:2;text-shadow:0 2px 4px #24164c}
+.hidden{display:none!important}.center{text-align:center}.result-big{font-size:60px}.result-score{font-size:36px;font-weight:900;color:#6247cb}
+@media(max-width:700px){#app{padding:10px}.castle-art{opacity:.25;width:45%;left:-2%}.hero{min-height:240px}.hero-content{max-width:100%}.world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.world{min-height:150px}.topbar{align-items:flex-start}.brand{font-size:18px}.mini-btn{font-size:12px;padding:8px}.answers{gap:8px}.answer{min-height:65px}}
+@media(max-width:420px){.world-grid{grid-template-columns:1fr 1fr}.world{padding:13px 11px}.world .emoji{font-size:34px}.difficulty-grid{gap:7px}.level{padding:13px 5px}.level strong{font-size:15px}.level small{font-size:10px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="topbar">
+ <div class="brand"><span class="brand-mark">🏰</span><span>قلعه دانایی</span></div>
+ <div class="top-actions"><button class="mini-btn" onclick="toggleSound()" id="soundBtn">🔊 صدا روشن</button><button class="mini-btn" onclick="showHelp()">❔ راهنما</button></div>
+</header>
+<main class="panel">
+<section id="welcome">
+ <div class="hero">
+  <div class="hero-content"><span class="eyebrow">✨ ماجراجویی بزرگ یادگیری</span><h1>راز قلعه دانایی</h1><p>به سرزمین شگفت‌انگیز حروف و اعداد خوش آمدی! قهرمانت را انتخاب کن، اتاق‌های جادویی را کشف کن و با هر پاسخ درست یک قدم به گنج نزدیک‌تر شو.</p></div>
+  <div class="castle-art"><span class="spark s1">⭐</span><span class="spark s2">✨</span><span class="spark s3">☁️</span><div class="castle"><div class="tower l"></div><div class="tower r"></div><div class="flag"></div><div class="window"></div><div class="window w2"></div><div class="door"></div></div></div>
+ </div>
+ <div class="content">
+  <div class="section-title"><h2>👋 قهرمان کوچولو، اسمت چیه؟</h2><span class="muted">اول خودت رو معرفی کن</span></div>
+  <div class="field"><label for="playerName">نام کودک</label><input id="playerName" maxlength="18" placeholder="مثلاً آوا یا آراد"></div>
+  <div class="section-title"><h2>قهرمانت رو انتخاب کن</h2><span class="muted">فقط دو انتخاب</span></div>
+  <div class="avatar-grid">
+   <button class="avatar selected" data-avatar="girl" onclick="chooseAvatar('girl',this)"><span class="face">👧🏻</span><strong>قهرمان دختر</strong></button>
+   <button class="avatar" data-avatar="boy" onclick="chooseAvatar('boy',this)"><span class="face">👦🏻</span><strong>قهرمان پسر</strong></button>
+  </div>
+  <div class="start-row"><button class="primary" onclick="startAdventure()">🚀 ورود به قلعه</button></div>
+ </div>
+</section>
+<section id="map" class="content hidden">
+ <div class="section-title"><div><h2 id="welcomeBack">سلام قهرمان! 🌟</h2><span class="muted">کدوم سرزمین رو می‌خوای کشف کنی؟</span></div><button class="secondary" onclick="goHome()">تغییر قهرمان</button></div>
+ <div class="world-grid" id="worldGrid"></div>
+ <p class="muted center" style="margin-top:17px">هر سرزمین یک مهارت تازه به تو یاد می‌دهد. هر وقت خواستی می‌توانی استراحت کنی.</p>
+</section>
+<section id="levels" class="content hidden">
+ <div class="section-title"><div><h2 id="levelTitle">انتخاب سطح</h2><span class="muted">سطحی را انتخاب کن که دوست داری</span></div><button class="secondary" onclick="showMap()">بازگشت به نقشه</button></div>
+ <div class="difficulty-grid">
+  <button class="level easy" onclick="beginQuiz('easy')"><span class="emoji">🌱</span><strong>آسان</strong><small>شروع با تمرین‌های ساده</small></button>
+  <button class="level medium" onclick="beginQuiz('medium')"><span class="emoji">🌟</span><strong>متوسط</strong><small>کمی فکر و تمرین بیشتر</small></button>
+  <button class="level hard" onclick="beginQuiz('hard')"><span class="emoji">🏆</span><strong>سخت</strong><small>چالش قهرمان‌ها</small></button>
+ </div>
+ <div class="center" style="margin-top:20px"><span class="muted">در هر نوبت فقط ۱۰ پرسش داری؛ با آرامش و بدون عجله بازی کن 💜</span></div>
+</section>
+<section id="quiz" class="content hidden">
+ <div class="game-head"><div><strong id="quizWorld">باغ حروف</strong><div class="muted" id="quizLevel">سطح آسان</div></div><div style="display:flex;gap:7px"><span class="stat" id="qCount">۱ / ۱۰</span><span class="stat" id="starCount">⭐ ۰</span></div></div>
+ <div class="progress"><div id="progressFill"></div></div>
+ <div class="question-card"><div class="q-icon" id="qIcon">🌼</div><div class="q-title" id="qText"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div></div>
+ <div class="center" style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="secondary" onclick="showMap()">⏸ خروج و استراحت</button><button class="primary hidden" id="nextBtn" onclick="nextQuestion()">سؤال بعدی ←</button></div>
+</section>
+<section id="result" class="content hidden center">
+ <div class="result-big" id="resultEmoji">🏆</div><h2 id="resultTitle">آفرین قهرمان!</h2><p class="muted" id="resultMessage"></p><div class="result-score" id="resultScore">۸ از ۱۰</div><p>ستاره‌های این مرحله: <strong id="resultStars">⭐ ۸</strong></p>
+ <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="primary" onclick="retryQuiz()">🔁 دوباره بازی کن</button><button class="secondary" onclick="showMap()">🗺 بازگشت به قلعه</button></div>
+</section>
+</main>
+<footer class="footer">ساخته‌شده با عشق برای یادگیری کودکان<br><strong>سازنده: ندا محمدی مقدم</strong> · ارتباط در ایتا: <strong>@layeladesign</strong></footer>
+</div>
+<script>
+const worlds=[
+ {id:'letters',name:'باغ حروف',emoji:'🌷',desc:'شکل و صدای نشانه‌ها را بشناس',color:'w1',topics:['حرف‌شناسی','صدای آغازین','تشخیص نشانه']},
+ {id:'sounds',name:'پل صداها',emoji:'🎵',desc:'صداها را بشنو و هجا بساز',color:'w2',topics:['صدای حروف','هجا','ترکیب صداها']},
+ {id:'words',name:'کارگاه کلمه‌ها',emoji:'🧩',desc:'حروف را کنار هم بچین و کلمه بساز',color:'w3',topics:['کلمه‌سازی','کامل کردن کلمه','واژه و تصویر']},
+ {id:'numbers',name:'برج اعداد',emoji:'🔢',desc:'بشمار، مرتب کن و عددها را پیدا کن',color:'w4',topics:['شمارش','ترتیب اعداد','مقایسه']},
+ {id:'math',name:'گنجینه ریاضی',emoji:'💎',desc:'با مهره‌ها جمع و تفریق کن',color:'w5',topics:['جمع تصویری','تفریق تصویری','مسئله ساده']}
+];
+const bank={
+ letters:{
+ easy:[
+ ['کدام نشانه «آ» است؟','آ',['ا','آ','ب','د'],1,'🔤'],['کلمه «بابا» با کدام نشانه شروع می‌شود؟','ب',['م','س','ب','ن'],2,'👨'],['کدام نشانه صدای «مـ» دارد؟','م',['م','ر','د','ک'],0,'🔠'],['کدام نشانه در آغاز «سیب» می‌آید؟','س',['ش','س','ن','ب'],1,'🍎'],['کدام نشانه شبیه صدای اول «آب» است؟','آ',['ا','آ','او','ب'],1,'💧'],['کدام نشانه را می‌بینی؟ «د»','د',['ر','ز','د','و'],2,'🔎'],['کلمه «نان» با چه نشانه‌ای آغاز می‌شود؟','ن',['ل','ن','م','ی'],1,'🍞'],['کدام نشانه صدای «ب» دارد؟','ب',['پ','ت','ب','ث'],2,'🅱️'],['کدام نشانه در «گل» هست؟','گ',['ک','گ','ل','م'],1,'🌹'],['کدام نشانه صدای «ر» دارد؟','ر',['ز','ژ','ر','س'],2,'🔤']],
+ medium:[
+ ['کدام کلمه با «م» شروع می‌شود؟','ماهی',['سیب','ماهی','نان','ابر'],1,'🐟'],['در کلمه «مداد» نشانه اول چیست؟','م',['د','ا','م','ب'],2,'✏️'],['کدام کلمه با «س» آغاز می‌شود؟','ستاره',['کتاب','درخت','ستاره','باران'],2,'⭐'],['نشانه مشترک «باران» و «باد» چیست؟','ب',['ب','ا','ر','د'],0,'🌧️'],['کدام کلمه با «آ» شروع می‌شود؟','آهو',['هوا','آهو','مداد','سیب'],1,'🦌'],['در «کتاب» کدام نشانه آخر است؟','ب',['ک','ت','ا','ب'],3,'📚'],['کدام کلمه نشانه «گ» دارد؟','گلابی',['سیب','نان','گلابی','ابر'],2,'🍐'],['کدام نشانه در «خورشید» نیست؟','ب',['خ','ر','ش','ب'],3,'☀️'],['کدام کلمه با «د» آغاز می‌شود؟','دریا',['ماه','دریا','گل','ابر'],1,'🌊'],['در «پرنده» نشانه اول چیست؟','پ',['پ','ر','ن','د'],0,'🐦']],
+ hard:[
+ ['کدام واژه با نشانه متفاوتی شروع شده؟','آب',['آب','آسمان','ابر','باد'],3,'🧠'],['کدام دو کلمه آغاز یکسان دارند؟','ماه و مادر',['ماه و مادر','سیب و کتاب','نان و باران','گل و درخت'],0,'🔍'],['در کدام کلمه صدای «ش» شنیده می‌شود؟','شیر',['سیر','شیر','سیراب','دیر'],1,'🦁'],['کدام نشانه در میانه «مدرسه» است؟','ر',['م','د','ر','ه'],2,'🏫'],['کدام کلمه با «خ» شروع نمی‌شود؟','خورشید',['خانه','خرگوش','خورشید','دختر'],3,'🌞'],['کدام واژه سه بخش نوشتاریِ قابل تشخیص دارد؟','باران',['آب','نان','باران','گل'],2,'🌧️'],['کدام گزینه با صدای «پ» آغاز می‌شود؟','پروانه',['پرنده','دریا','پروانه','باران'],2,'🦋'],['نشانه پایانی «کتاب» کدام است؟','ب',['ک','ت','ا','ب'],3,'📖'],['کدام جفت در آغاز هم‌صدا نیستند؟','سبد و سیب',['مادر و ماه','سبد و سیب','دست و درخت','گل و گلابی'],1,'🧩'],['کدام واژه با «آ» آغاز و با «ب» پایان می‌یابد؟','آب',['آب','آهو','آرد','آتش'],0,'💦']]
+ },
+ sounds:{
+ easy:[['صدای اول «مادر» چیست؟','م',['م','ب','س','ر'],0,'👩'],['کدام واژه با صدای «س» شروع می‌شود؟','سیب',['نان','سیب','آب','گل'],1,'🍎'],['صدای اول «بابا» چیست؟','ب',['ب','د','ک','م'],0,'👨'],['کدام واژه با «ن» شروع می‌شود؟','نان',['سیب','گل','نان','آب'],2,'🍞'],['صدای اول «دریا» چیست؟','د',['ر','د','م','گ'],1,'🌊'],['کدام واژه با «گ» شروع می‌شود؟','گربه',['ابر','گربه','باد','ماه'],1,'🐱'],['صدای اول «شیر» چیست؟','ش',['س','ش','چ','ج'],1,'🦁'],['کدام واژه با «آ» شروع می‌شود؟','آهو',['هوا','آهو','باران','گل'],1,'🦌'],['صدای اول «کتاب» چیست؟','ک',['ت','ک','ب','د'],1,'📚'],['کدام واژه با «پ» شروع می‌شود؟','پروانه',['پروانه','دریا','آب','سیب'],0,'🦋']],
+ medium:[['کدام واژه دو بخش شنیداری دارد؟','مادر',['آب','مادر','گل','نان'],1,'🎧'],['کدام واژه با «با» آغاز می‌شود؟','باران',['سیب','باران','کتاب','مداد'],1,'🌧️'],['کدام بخش در آغاز «مداد» شنیده می‌شود؟','مِ',['دا','مِ','دَ','ما'],1,'✏️'],['کدام واژه با «نا» آغاز می‌شود؟','نان',['ماه','نان','بابا','سیب'],1,'🍞'],['کدام واژه بخش «رو» دارد؟','روباه',['سیب','گل','روباه','آب'],2,'🦊'],['کدام واژه با «کت» شروع می‌شود؟','کتاب',['کباب','کتاب','کبوتر','کلاه'],1,'📕'],['کدام واژه بخش «ما» را دارد؟','ماهی',['مداد','ماهی','مادر','موز'],1,'🐠'],['کدام واژه با «دَ» آغاز می‌شود؟','دَرخت',['دریا','دَرخت','دود','دست'],1,'🌳'],['کدام واژه با «با» شروع می‌شود؟','بادکنک',['باران','بادکنک','بابا','بازی'],1,'🎈'],['کدام واژه با «شَ» شروع می‌شود؟','شمع',['شیر','شمع','شانه','شهر'],1,'🕯️']],
+ hard:[['کدام واژه از دو بخش «کِ + تاب» ساخته شده؟','کتاب',['کتاب','کباب','کبوتر','کلاه'],0,'📚'],['کدام دو واژه بخش آغازین یکسان دارند؟','باران و بازی',['باران و بازی','نان و ماه','گل و گلابی','دریا و خانه'],0,'🔗'],['کدام واژه با بخش «پَرو» شروع می‌شود؟','پروانه',['پرنده','پروانه','پدر','پله'],1,'🦋'],['کدام واژه بخش پایانی «دار» دارد؟','مدادکار',['مدادکار','مداد','مدرسه','ماه'],0,'🧠'],['کدام واژه از سه بخش شنیداری تشکیل شده؟','پروانه',['آب','نان','پروانه','گل'],2,'🎼'],['کدام واژه بخش «زَ» را در آغاز دارد؟','زَنبور',['زمین','زَنبور','زرد','زنگ'],1,'🐝'],['کدام جفت بخش پایانی یکسان دارد؟','باران و گلدان',['باران و گلدان','کتاب و مداد','سیب و ماه','آب و نان'],0,'🧩'],['کدام واژه با بخش «خا» آغاز می‌شود؟','خانه',['خرگوش','خانه','خروس','خورشید'],1,'🏠'],['کدام واژه بخش «مُ» در آغاز دارد؟','مُهر',['ماه','مُهر','مادر','موز'],1,'🔖'],['کدام واژه با بخش «دَ» آغاز می‌شود؟','دَفتر',['دریا','دَفتر','دود','دست'],1,'📒']]
+ },
+ words:{
+ easy:[['کدام تصویر با واژه «سیب» جور است؟','🍎',['🍎','🚗','🐟','🏠'],0,'🍎'],['کدام واژه نام یک حیوان است؟','گربه',['مداد','گربه','باران','کتاب'],1,'🐱'],['کدام واژه نام خوراکی است؟','نان',['درخت','نان','دریا','کفش'],1,'🍞'],['کدام واژه با تصویر ماه جور است؟','ماه',['ماه','مادر','مار','میز'],0,'🌙'],['کدام واژه نام یک وسیله نوشتن است؟','مداد',['سیب','مداد','نان','ابر'],1,'✏️'],['کدام واژه نام یک رنگ است؟','قرمز',['کتاب','قرمز','دریا','گربه'],1,'🎨'],['کدام واژه نام یک وسیله نقلیه است؟','ماشین',['گل','ماه','ماشین','نان'],2,'🚗'],['کدام واژه با تصویر گل جور است؟','گل',['دل','گل','پل','بل'],1,'🌷'],['کدام واژه نام بخشی از بدن است؟','دست',['ابر','دست','کتاب','آب'],1,'✋'],['کدام واژه نام یک مکان است؟','مدرسه',['سیب','مدرسه','شیر','ماه'],1,'🏫']],
+ medium:[['حروف «ب، ا، د» چه کلمه‌ای می‌سازند؟','باد',['داب','باد','ابد','بدا'],1,'💨'],['کدام حرف جاافتاده است؟ «مـ ـ ـدر»','ا',['ا','ب','س','ن'],0,'👩'],['کدام واژه با «کتـ» کامل می‌شود؟','کتاب',['کتاب','کباب','کلاه','کبوتر'],0,'📚'],['کدام واژه با «گ» کامل می‌شود؟ «ـل»','گل',['دل','پل','گل','بل'],2,'🌹'],['حروف «ن، ا، ن» چه می‌سازند؟','نان',['نان','نانا','نانن','ننا'],0,'🍞'],['کدام واژه با «ما» آغاز می‌شود؟','ماهی',['میز','ماهی','مداد','مادر'],1,'🐟'],['کدام واژه با «د» تمام می‌شود؟','باد',['باد','باران','بازی','بابا'],0,'💨'],['کدام واژه به معنی روشنایی روز است؟','نور',['نور','نان','نار','نو'],0,'☀️'],['کدام کلمه نام یک پرنده است؟','کبوتر',['کبوتر','کتاب','کلاه','کباب'],0,'🕊️'],['کدام واژه با «بار» شروع می‌شود؟','باران',['بازی','باران','باد','بابا'],1,'🌧️']],
+ hard:[['حروف را مرتب کن: «ب، ا، ب»','باب',['باب','آب','با','ببا'],0,'🧩'],['کدام کلمه با عوض شدن یک نشانه از «بار» به «یار» تبدیل می‌شود؟','یار',['یار','دار','کار','مار'],0,'🔤'],['کدام واژه با «دریا» هم‌خانواده معنایی دارد؟','موج',['موج','مداد','مادر','میز'],0,'🌊'],['جای خالی را کامل کن: «پرنـ ـه»','ده',['ده','دا','دو','دی'],0,'🐦'],['کدام واژه از ترکیب «گل + دان» ساخته شده؟','گلدان',['گلدان','گلزار','گلبرگ','گلستان'],0,'🌼'],['کدام واژه با «هم» آغاز می‌شود؟','همراه',['ماه','همراه','مداد','خانه'],1,'🤝'],['با جابه‌جایی حروف «ر، ا، د» کدام واژه ساخته می‌شود؟','دار',['دار','راد','دَر','ردا'],0,'🧠'],['کدام واژه معنی مخالف «شب» است؟','روز',['روز','ماه','تاریک','ستاره'],0,'🌞'],['کدام واژه با «کتاب» ارتباط دارد؟','خواندن',['دویدن','خواندن','پریدن','شنا'],1,'📖'],['کدام واژه هم‌معنی «شاد» است؟','خوشحال',['غمگین','خوشحال','خسته','آرام'],1,'😊']]
+ },
+ numbers:{
+ easy:[['🍎🍎🍎 چند سیب می‌بینی؟','۳',['۲','۳','۴','۵'],1,'🍎'],['عدد بعد از ۴ کدام است؟','۵',['۳','۴','۵','۶'],2,'🔢'],['کدام عدد یکی است؟','۱',['۰','۱','۲','۳'],1,'1️⃣'],['🐥🐥 چند جوجه داریم؟','۲',['۱','۲','۳','۴'],1,'🐥'],['عدد قبل از ۳ چیست؟','۲',['۱','۲','۳','۴'],1,'🔢'],['کدام گروه ۴ ستاره دارد؟','۴ ستاره',['⭐ ⭐','⭐ ⭐ ⭐','⭐ ⭐ ⭐ ⭐','⭐'],2,'⭐'],['عدد ۵ را پیدا کن','۵',['۲','۳','۵','۸'],2,'🖐️'],['🍐🍐🍐🍐 چند گلابی است؟','۴',['۳','۴','۵','۶'],1,'🍐'],['بعد از ۷ چه عددی می‌آید؟','۸',['۶','۷','۸','۹'],2,'🔢'],['کدام عدد کوچک‌تر است؟','۲',['۲','۵','۷','۹'],0,'🐣']],
+ medium:[['۳ تا توپ داریم، ۱ توپ دیگر می‌آید. چند توپ؟','۴',['۳','۴','۵','۲'],1,'⚽'],['کدام عدد بین ۵ و ۷ است؟','۶',['۴','۵','۶','۸'],2,'🔢'],['۱۰ تا انگشت چند دست است؟','۱۰',['۵','۸','۱۰','۱۲'],2,'🖐️'],['۸ را با کدام عدد می‌توان ساخت؟ ۵ و ...','۳',['۲','۳','۴','۵'],1,'🧮'],['کدام عدد از ۶ بزرگ‌تر است؟','۹',['۴','۵','۹','۳'],2,'📈'],['۵ پرنده بودند، ۲ تا رفتند. چند تا ماند؟','۳',['۲','۳','۴','۷'],1,'🐦'],['عدد گمشده: ۲، ۴، ۶، ...','۸',['۷','۸','۹','۱۰'],1,'🔎'],['کدام گروه بیشتر است؟ ۳ یا ۵؟','۵',['۳','۵','برابر','۰'],1,'⚖️'],['۹ یکی کمتر از کدام عدد است؟','۱۰',['۸','۹','۱۰','۱۱'],2,'🔟'],['۴ + ۴ چند می‌شود؟','۸',['۶','۷','۸','۹'],2,'➕']],
+ hard:[['۷ + ۲ = ؟','۹',['۸','۹','۱۰','۷'],1,'🧠'],['۱۰ − ۳ = ؟','۷',['۶','۷','۸','۹'],1,'➖'],['عدد گمشده: ۱، ۳، ۵، ۷، ...','۹',['۸','۹','۱۰','۶'],1,'🔢'],['سارا ۴ مداد داشت و ۳ مداد گرفت. چند مداد دارد؟','۷',['۶','۷','۸','۹'],1,'✏️'],['کدام عدد هم از ۵ بزرگ‌تر و هم از ۸ کوچک‌تر است؟','۶',['۴','۵','۶','۹'],2,'📊'],['۱۲ مهره داریم؛ ۵ تا را کنار می‌گذاریم. چندتا می‌ماند؟','۷',['۶','۷','۸','۹'],1,'🔵'],['۳ + ۳ + ۲ = ؟','۸',['۷','۸','۹','۱۰'],1,'➕'],['کدام ترتیب درست است؟','۲،۴،۶،۸',['۲،۴،۶،۸','۸،۶،۴،۲','۲،۵،۶،۸','۱،۴،۳،۸'],0,'🧩'],['اگر ۲ گربه و ۳ سگ باشد، چند حیوان داریم؟','۵',['۴','۵','۶','۷'],1,'🐈'],['۱۵ یکی کمتر از کدام عدد است؟','۱۶',['۱۴','۱۵','۱۶','۱۷'],2,'🏅']]
+ },
+ math:{
+ easy:[['۲ سیب + ۱ سیب چند سیب می‌شود؟','۳',['۲','۳','۴','۵'],1,'🍎'],['۱ توپ + ۱ توپ چند توپ است؟','۲',['۱','۲','۳','۴'],1,'⚽'],['۳ − ۱ چند می‌شود؟','۲',['۱','۲','۳','۴'],1,'➖'],['۲ گل داریم، ۲ گل دیگر می‌آید. چند گل؟','۴',['۳','۴','۵','۲'],1,'🌷'],['۵ − ۲ چند می‌شود؟','۳',['۲','۳','۴','۵'],1,'🧮'],['۱ + ۳ چند می‌شود؟','۴',['۳','۴','۵','۶'],1,'➕'],['۴ − ۱ چند می‌شود؟','۳',['۲','۳','۴','۵'],1,'➖'],['۲ + ۲ چند می‌شود؟','۴',['۳','۴','۵','۶'],1,'⭐'],['۵ + ۱ چند می‌شود؟','۶',['۵','۶','۷','۸'],1,'🧸'],['۳ − ۲ چند می‌شود؟','۱',['۰','۱','۲','۳'],1,'🍬']],
+ medium:[['۶ + ۲ = ؟','۸',['۷','۸','۹','۱۰'],1,'➕'],['۹ − ۴ = ؟','۵',['۴','۵','۶','۷'],1,'➖'],['۴ + ۳ = ؟','۷',['۶','۷','۸','۹'],1,'🧮'],['۸ − ۳ = ؟','۵',['۴','۵','۶','۷'],1,'🎯'],['۵ + ۴ = ؟','۹',['۸','۹','۱۰','۷'],1,'⭐'],['۱۰ − ۶ = ؟','۴',['۳','۴','۵','۶'],1,'💎'],['۲ + ۵ + ۱ = ؟','۸',['۷','۸','۹','۱۰'],1,'🧠'],['۷ − ۲ = ؟','۵',['۴','۵','۶','۷'],1,'🍓'],['۳ + ۶ = ؟','۹',['۷','۸','۹','۱۰'],2,'🎈'],['۱۰ − ۲ = ؟','۸',['۷','۸','۹','۶'],1,'🏅']],
+ hard:[['۸ + ۵ = ؟','۱۳',['۱۲','۱۳','۱۴','۱۵'],1,'🧠'],['۱۴ − ۶ = ؟','۸',['۷','۸','۹','۱۰'],1,'➖'],['۶ + ۷ = ؟','۱۳',['۱۲','۱۳','۱۴','۱۵'],1,'➕'],['۱۵ − ۸ = ؟','۷',['۶','۷','۸','۹'],1,'💡'],['۹ + ۴ = ؟','۱۳',['۱۱','۱۲','۱۳','۱۴'],2,'⭐'],['۱۶ − ۹ = ؟','۷',['۶','۷','۸','۹'],1,'🧮'],['۵ + ۵ + ۳ = ؟','۱۳',['۱۲','۱۳','۱۴','۱۵'],1,'💎'],['۱۸ − ۹ = ؟','۹',['۸','۹','۱۰','۱۱'],1,'🏆'],['۷ + ۶ = ؟','۱۳',['۱۲','۱۳','۱۴','۱۵'],1,'🎯'],['۲۰ − ۷ = ؟','۱۳',['۱۲','۱۳','۱۴','۱۵'],1,'🎁']]
+ }
+};
+let avatar='girl',player='',world=null,level='easy',questions=[],qIndex=0,stars=0,answered=false,soundOn=true,lastLevel='easy';
+const $=id=>document.getElementById(id);
+function show(id){['welcome','map','levels','quiz','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function chooseAvatar(a,el){avatar=a;document.querySelectorAll('.avatar').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');}
+function startAdventure(){player=$('playerName').value.trim()||'قهرمان کوچولو';$('welcomeBack').textContent=`سلام ${player} ${avatar==='girl'?'👧🏻':'👦🏻'}! آماده‌ای؟`;renderWorlds();show('map');}
+function renderWorlds(){let saved=JSON.parse(localStorage.getItem('danayiProgress')||'{}');$('worldGrid').innerHTML=worlds.map((w,i)=>`<button class="world ${w.color}" onclick="selectWorld('${w.id}')"><span class="emoji">${w.emoji}</span><strong>${w.name}</strong><small>${w.desc}</small><span class="lock">${saved[w.id]?'🏅':'✨'}</span></button>`).join('');}
+function selectWorld(id){world=worlds.find(w=>w.id===id);$('levelTitle').textContent=`${world.emoji} ${world.name} | سطح بازی رو انتخاب کن`;show('levels');}
+function showMap(){renderWorlds();show('map')}
+function goHome(){show('welcome')}
+function beginQuiz(l){level=l;lastLevel=l;questions=bank[world.id][l].map(q=>q.slice());qIndex=0;stars=0;show('quiz');renderQuestion();}
+function renderQuestion(){answered=false;let q=questions[qIndex];$('quizWorld').textContent=world.emoji+' '+world.name;$('quizLevel').textContent='سطح '+({easy:'آسان',medium:'متوسط',hard:'سخت'}[level]);$('qCount').textContent=`${fa(qIndex+1)} / ۱۰`;$('starCount').textContent=`⭐ ${fa(stars)}`;$('progressFill').style.width=(qIndex*10)+'%';$('qIcon').textContent=q[4];$('qText').textContent=q[0];$('feedback').textContent='';$('feedback').className='feedback';$('nextBtn').classList.add('hidden');$('answers').innerHTML=q[2].map((a,i)=>`<button class="answer" onclick="answer(${i})">${a}</button>`).join('');}
+function answer(i){if(answered)return;answered=true;let q=questions[qIndex],buttons=[...document.querySelectorAll('.answer')];buttons[q[3]].classList.add('correct');if(i===q[3]){stars++;$('feedback').textContent='آفرین! پاسخ درست بود 🌟';$('feedback').className='feedback good';beep(true);}else{buttons[i].classList.add('wrong');$('feedback').textContent=`اشکالی نداره! جواب درست «${q[1]}» بود. دوباره تلاش می‌کنی؟`; $('feedback').className='feedback bad';beep(false);}buttons.forEach(b=>b.disabled=true);$('starCount').textContent=`⭐ ${fa(stars)}`;$('progressFill').style.width=((qIndex+1)*10)+'%';$('nextBtn').textContent=qIndex===9?'دیدن نتیجه 🏆':'سؤال بعدی ←';$('nextBtn').classList.remove('hidden');}
+function nextQuestion(){if(qIndex<9){qIndex++;renderQuestion()}else finishQuiz()}
+function finishQuiz(){let pct=stars*10;$('resultEmoji').textContent=stars>=8?'🏆':stars>=5?'🌟':'💪';$('resultTitle').textContent=stars>=8?`فوق‌العاده بود ${player}!`:stars>=5?'آفرین، تلاش خوبی بود!':'قهرمان‌ها با تمرین قوی‌تر می‌شوند!';$('resultMessage').textContent=`در ${world.name} به ${fa(stars)} پرسش از ۱۰ پرسش پاسخ درست دادی.`;$('resultScore').textContent=`${fa(stars)} از ۱۰`;$('resultStars').textContent='⭐ '+fa(stars);let p=JSON.parse(localStorage.getItem('danayiProgress')||'{}');p[world.id]=Math.max(p[world.id]||0,stars);localStorage.setItem('danayiProgress',JSON.stringify(p));show('result');}
+function retryQuiz(){beginQuiz(lastLevel)}
+function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function beep(ok){if(!soundOn)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.value=ok?660:240;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.22);o.start();o.stop(c.currentTime+.23);}catch(e){}}
+function toggleSound(){soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 صدا روشن':'🔇 صدا خاموش'}
+function showHelp(){alert('۱) نامت را بنویس و دختر یا پسر را انتخاب کن.\n۲) وارد نقشه قلعه شو و یک سرزمین را انتخاب کن.\n۳) سطح آسان، متوسط یا سخت را انتخاب کن.\n۴) به ۱۰ سؤال پاسخ بده و ستاره بگیر.\n۵) هر زمان خواستی می‌توانی از بازی خارج شوی و استراحت کنی.')}
+</script>
+</body></html>
